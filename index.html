@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Festive Psychometric Lab — Peer-Reviewed Holiday Season Sampler</title>
+  <script src="https://res.cdn.office.net/teams-js/2.22.0/js/MicrosoftTeams.min.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f291e;
+      --bg-grad: radial-gradient(circle at 20% 0%, #1b4332 0%, #0b1f17 70%);
+      --card-bg: #faf7f0;
+      --card-border: #e5dccb;
+      --text-main: #1c2520;
+      --text-muted: #526058;
+      --header-text: #fefae0;
+      --accent-red: #9b2226;
+      --accent-green: #2d6a4f;
+      --accent-gold: #d4a373;
+      --accent-bright-gold: #e9b341;
+      --badge-bg: #e9f5ee;
+      --badge-text: #1b4332;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    body.humbug {
+      --bg: #181a1b;
+      --bg-grad: linear-gradient(180deg, #1f2426 0%, #121415 100%);
+      --card-bg: #f1f3f4;
+      --card-border: #cfd4d8;
+      --text-main: #1f2326;
+      --text-muted: #5a626a;
+      --header-text: #e2e6e9;
+      --accent-red: #495057;
+      --accent-green: #343a40;
+      --accent-gold: #6c757d;
+      --accent-bright-gold: #adb5bd;
+      --badge-bg: #dee2e6;
+      --badge-text: #212529;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease;
+    }
+
+    .lights-bar {
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 12px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 31, 23, 0.88);
+      backdrop-filter: blur(8px);
+    }
+    body.humbug .lights-bar { background: rgba(24, 26, 27, 0.92); }
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      animation: twinkle 2.4s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #ff595e; box-shadow: 0 0 10px #ff595e; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffca3a; box-shadow: 0 0 10px #ffca3a; animation-delay: 0.6s; }
+    .bulb:nth-child(4n+3) { background: #8ac926; box-shadow: 0 0 10px #8ac926; animation-delay: 1.2s; }
+    .bulb:nth-child(4n+4) { background: #4cc9f0; box-shadow: 0 0 10px #4cc9f0; animation-delay: 1.8s; }
+    body.humbug .bulb {
+      background: #495057 !important;
+      box-shadow: none !important;
+      animation: none !important;
+      opacity: 0.45;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    body.humbug #snow-container { display: none; }
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.55);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .journal-tag {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-bright-gold);
+      font-weight: 700;
+      background: rgba(255,255,255,0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill-btn {
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-1px); }
+
+    header.hero {
+      text-align: center;
+      color: var(--header-text);
+      margin-bottom: 28px;
+    }
+    header.hero h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      margin: 8px 0 10px;
+      line-height: 1.15;
+    }
+    header.hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: rgba(254, 250, 224, 0.85);
+    }
+    body.humbug header.hero p { color: #adb5bd; }
+    .humbug-banner {
+      display: none;
+      margin: 12px auto 0;
+      max-width: 520px;
+      background: #2b3035;
+      color: #dee2e6;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #495057;
+    }
+    body.humbug .humbug-banner { display: block; }
+
+    .scales-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .scale-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      position: relative;
+    }
+    .scale-card.answered {
+      border-color: var(--accent-bright-gold);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .code-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+    .status-dot {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .scale-card.answered .status-dot {
+      color: var(--accent-green);
+    }
+    .scale-card h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      margin: 4px 0 6px;
+      font-size: 1.2rem;
+      color: var(--text-main);
+    }
+    .construct-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+    .prompt-box {
+      background: rgba(0,0,0,0.035);
+      border-left: 3px solid var(--accent-red);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .likert-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .likert-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .likert-buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .likert-btn {
+      padding: 9px 4px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5ce;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+    .likert-btn:hover {
+      border-color: var(--accent-green);
+      background: #f0f7f3;
+    }
+    .likert-btn.selected {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+      transform: scale(1.03);
+    }
+    body.humbug .likert-btn.selected {
+      background: #343a40;
+      border-color: #343a40;
+    }
+
+    .slider-wrap { margin-bottom: 12px; }
+    .slider-val-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .slider-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-red);
+      cursor: pointer;
+    }
+    .benchmarks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .bench-chip {
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #ece6d8;
+      color: #3d3a33;
+      cursor: pointer;
+      border: none;
+      font-weight: 600;
+    }
+    .bench-chip:hover { background: #dfd6c3; }
+
+    .choice-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .choice-btn {
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5ce;
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+    .choice-btn:hover { border-color: var(--accent-green); }
+    .choice-btn.selected {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    details.science-note {
+      margin-top: auto;
+      border-top: 1px dashed #d5cbb8;
+      padding-top: 9px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    details.science-note summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent-red);
+      user-select: none;
+    }
+    details.science-note p {
+      margin: 7px 0 0;
+      line-height: 1.45;
+    }
+
+    .report-panel {
+      background: var(--card-bg);
+      border: 3px solid var(--accent-bright-gold);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .report-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--card-border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .report-header h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      margin: 0;
+      font-size: 1.45rem;
+    }
+    .alpha-tag {
+      font-family: monospace;
+      font-size: 0.78rem;
+      background: #2b2d42;
+      color: #fefae0;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .archetype-box {
+      background: linear-gradient(135deg, rgba(45,106,79,0.12), rgba(155,34,38,0.1));
+      border: 1px solid rgba(45,106,79,0.3);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .archetype-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+    .archetype-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      margin: 4px 0 6px;
+    }
+    .archetype-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .bars-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+    @media (max-width: 540px) {
+      .bar-row { grid-template-columns: 120px 1fr 42px; font-size: 0.76rem; }
+    }
+    .bar-track {
+      height: 12px;
+      background: #e2dcd0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-red));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 700px) {
+      .share-grid { grid-template-columns: 1fr; }
+    }
+    .teams-preview {
+      background: #1f1f29;
+      color: #ebebf5;
+      font-family: 'Inter', monospace;
+      font-size: 0.8rem;
+      padding: 14px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      border-left: 4px solid #6264a7;
+      margin: 0;
+    }
+    .action-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .primary-copy-btn {
+      cursor: pointer;
+      background: #4f52b2;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(79, 82, 178, 0.4);
+      transition: all 0.2s ease;
+    }
+    .primary-copy-btn:hover { background: #3f4299; transform: translateY(-1px); }
+    .secondary-btn {
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid #c5beb0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .secondary-btn:hover { background: rgba(0,0,0,0.05); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card-bg);
+      color: var(--text-main);
+      max-width: 560px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .modal-card h3 {
+      font-family: 'Fraunces', serif;
+      margin: 0 0 8px;
+    }
+    .icebreaker-option {
+      background: #fff;
+      border: 1px solid #dcd4c4;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+    .mini-copy-btn {
+      margin-top: 8px;
+      background: #4f52b2;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      color: rgba(255,255,255,0.62);
+      font-size: 0.76rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="lights-bar" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="top-controls">
+      <span class="journal-tag">🎄 Vol. 12 • Journal of Seasonal &amp; Festive Psychometrics</span>
+      <div class="btn-row">
+        <button class="pill-btn" id="icebreakerBtn" type="button">💬 Copy Icebreaker Post for Teams</button>
+        <button class="pill-btn" id="modeToggleBtn" type="button">🎩 Switch to Bah Humbug Mode</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1>The Festive Psychometric Lab</h1>
+      <p>
+        Psychologists and behavioral economists actually built validated scales for holiday spending, time distortion, seasonal mood, and out-of-office detachment. Pick any scales below to generate your peer-reviewed December diagnosis.
+      </p>
+      <div class="humbug-banner">
+        📋 BAH HUMBUG PROTOCOL ACTIVE: Twinkling lights unplugged and snow suppressed for methodological rigor.
+      </div>
+    </header>
+
+    <section class="scales-grid">
+      <article class="scale-card" id="card-potj">
+        <div>
+          <div class="card-top">
+            <span class="code-badge">POTJ-XMAS</span>
+            <span class="status-dot" id="status-potj">Unanswered</span>
+          </div>
+          <h3>The “Where Did the Year Go?” Scale</h3>
+          <div class="construct-sub">Construct: Passage of Time Judgment (Christmas Acceleration)</div>
+          <div class="prompt-box">
+            “To what extent do you agree that Christmas comes around more quickly each year?”
+          </div>
+          <div class="likert-group">
+            <div class="likert-labels"><span>1 • Strongly Disagree</span><span>5 • Warp Speed</span></div>
+            <div class="likert-buttons" data-scale="potj">
+              <button class="likert-btn" data-val="1">1</button>
+              <button class="likert-btn" data-val="2">2</button>
+              <button class="likert-btn" data-val="3">3</button>
+              <button class="likert-btn" data-val="4">4</button>
+              <button class="likert-btn" data-val="5">5</button>
+            </div>
+          </div>
+        </div>
+        <details class="science-note">
+          <summary>🔬 Wait, is this real research?</summary>
+          <p><strong>Yes!</strong> Adapted from Ogden &amp; Piovesan’s <em>PLOS ONE</em> study on annual Passage of Time Judgments. Roughly <strong>76%</strong> of respondents agreed Christmas arrives faster every year—linked to prospective memory load and emotional salience.</p>
+        </details>
+      </article>
+
+      <article class="scale-card" id="card-psb">
+        <div>
+          <div class="card-top">
+            <span class="code-badge">PSB-XMAS</span>
+            <span class="status-dot" id="status-psb">Unanswered</span>
+          </div>
+          <h3>Treat Yo’ Self vs. January Regret</h3>
+          <div class="construct-sub">Construct: Propensity to Spend &amp; Borrow at Christmas</div>
+          <div class="prompt-box">
+            “Christmas is a time to feel good about spending money rather than to worry about Future January Me’s bank balance.”
+          </div>
+          <div class="likert-group">
+            <div class="likert-labels"><span>1 • Strict Spreadsheet</span><span>5 • Tap Card Blindly</span></div>
+            <div class="likert-buttons" data-scale="psb">
+              <button class="likert-btn" data-val="1">1</button>
+              <button class="likert-btn" data-val="2">2</button>
+              <button class="likert-btn" data-val="3">3</button>
+              <button class="likert-btn" data-val="4">4</button>
+              <button class="likert-btn" data-val="5">5</button>
+            </div>
+          </div>
+        </div>
+        <details class="science-note">
+          <summary>🔬 Wait, is this real research?</summary>
+          <p><strong>Yes!</strong> Cross-national behavioral economics scales (validated in UK &amp; Norwegian cohorts) measure social signaling, festive impulsivity, and credit propensity specifically triggered by December norms.</p>
+        </details>
+      </article>
+
+      <article class="scale-card" id="card-srrs">
+        <div>
+          <div class="card-top">
+            <span class="code-badge">SRRS-12</span>
+            <span class="status-dot" id="status-srrs">Unanswered</span>
+          </div>
+          <h3>The Official Life-Stressor Meter</h3>
+          <div class="construct-sub">Construct: Holmes &amp; Rahe Social Readjustment Rating Scale</div>
+          <div class="prompt-box">
+            Holmes &amp; Rahe officially scored “Christmas” at <strong>12 Life Change Units (LCUs)</strong>—right next to a minor traffic ticket (11). How many units is <em>your</em> December?
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-val-row">
+              <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Your Subjective LCU Load:</span>
+              <span class="slider-num" id="srrsValDisplay">12 LCU</span>
+            </div>
+            <input type="range" id="srrsSlider" min="0" max="60" value="12" />
+            <div class="benchmarks">
+              <button type="button" class="bench-chip" data-lcu="11">🚓 Minor Law Violation (11)</button>
+              <button type="button" class="bench-chip" data-lcu="12">🎄 Official Christmas (12)</button>
+              <button type="button" class="bench-chip" data-lcu="29">👶 In-Law Logistics (29)</button>
+              <button type="button" class="bench-chip" data-lcu="45">🔥 Hosting 18 People (45)</button>
+            </div>
+          </div>
+        </div>
+        <details class="science-note">
+          <summary>🔬 Wait, is this real research?</summary>
+          <p><strong>Yes!</strong> The classic 1967 Holmes &amp; Rahe Social Readjustment Rating Scale explicitly lists <em>Christmas</em> at 12 LCUs, noting that even joyful disruptions require physiological and social readjustment.</p>
+        </details>
+      </article>
+
+      <article class="scale-card" id="card-spaq">
+        <div>
+          <div class="card-top">
+            <span class="code-badge">SPAQ-HIB</span>
+            <span class="status-dot" id="status-spaq">Unanswered</span>
+          </div>
+          <h3>Seasonal Hibernation vs. Heatwave</h3>
+          <div class="construct-sub">Construct: Seasonal Pattern Assessment (Global Seasonality)</div>
+          <div class="prompt-box">
+            “Right now, my biological urge to replace all remaining calendar invites with carbs, naps, or a beach towel is:”
+          </div>
+          <div class="likert-group">
+            <div class="likert-labels"><span>1 • Bright-Eyed Dynamo</span><span>5 • Full Bear / Lizard Mode</span></div>
+            <div class="likert-buttons" data-scale="spaq">
+              <button class="likert-btn" data-val="1">1</button>
+              <button class="likert-btn" data-val="2">2</button>
+              <button class="likert-btn" data-val="3">3</button>
+              <button class="likert-btn" data-val="4">4</button>
+              <button class="likert-btn" data-val="5">5</button>
+            </div>
+          </div>
+        </div>
+        <details class="science-note">
+          <summary>🔬 Wait, is this real research?</summary>
+          <p><strong>Yes!</strong> Rosenthal’s <em>Seasonal Pattern Assessment Questionnaire (SPAQ)</em> computes a Global Seasonality Score across energy, sleep, appetite, and social activity—whether triggered by dark Northern winters or 38°C Southern Hemisphere December heat.</p>
+        </details>
+      </article>
+
+      <article class="scale-card" id="card-moc">
+        <div>
+          <div class="card-top">
+            <span class="code-badge">MOC-SCRG</span>
+            <span class="status-dot" id="status-moc">Unanswered</span>
+          </div>
+          <h3>Meaning of Christmas &amp; Scrooge Matrix</h3>
+          <div class="construct-sub">Construct: Multi-Factor Festive Orientation</div>
+          <div class="prompt-box">
+            Which factor-analyzed dimension best captures your primary December motivation?
+          </div>
+          <div class="choice-stack" id="mocChoices">
+            <button type="button" class="choice-btn" data-val="5" data-label="Pure Festive Maximalist">🎉 Parties, twinkling lights &amp; peak merriment</button>
+            <button type="button" class="choice-btn" data-val="4" data-label="Wholesome Kinship">🕯️ Wholesome family, food &amp; quiet nostalgia</button>
+            <button type="button" class="choice-btn" data-val="3" data-label="Self-Reward Pragmatist">🎁 Honestly, mostly rewarding myself for surviving Q4</button>
+            <button type="button" class="choice-btn" data-val="1" data-label="Certified Minimalist Scrooge">🧐 Skipping the hype &amp; guarding my peace (Scrooge Index)</button>
+          </div>
+        </div>
+        <details class="science-note">
+          <summary>🔬 Wait, is this real research?</summary>
+          <p><strong>Yes!</strong> Factor-analyzed <em>Meaning of Christmas</em> scales separate festive motivation into social connection, self-reward, spiritual meaning, and financial salience—alongside personality studies literally titled <em>“Who Are the Scrooges?”</em></p>
+        </details>
+      </article>
+
+      <article class="scale-card" id="card-req">
+        <div>
+          <div class="card-top">
+            <span class="code-badge">REQ-OOO</span>
+            <span class="status-dot" id="status-req">Unanswered</span>
+          </div>
+          <h3>Out-of-Office Brain Detachment</h3>
+          <div class="construct-sub">Construct: Recovery Experience Questionnaire (Sonnentag &amp; Fritz)</div>
+          <div class="prompt-box">
+            “Once my holiday break starts, I completely forget my job title, inbox, and what the Teams notification sound even sounds like.”
+          </div>
+          <div class="likert-group">
+            <div class="likert-labels"><span>1 • Secretly Checking Chat</span><span>5 • Who Works Here?</span></div>
+            <div class="likert-buttons" data-scale="req">
+              <button class="likert-btn" data-val="1">1</button>
+              <button class="likert-btn" data-val="2">2</button>
+              <button class="likert-btn" data-val="3">3</button>
+              <button class="likert-btn" data-val="4">4</button>
+              <button class="likert-btn" data-val="5">5</button>
+            </div>
+          </div>
+        </div>
+        <details class="science-note">
+          <summary>🔬 Wait, is this real research?</summary>
+          <p><strong>Yes!</strong> Organizational psychology’s <em>Recovery Experience Questionnaire (REQ)</em> proves that <strong>Psychological Detachment</strong>—mentally switching off from work—is the #1 predictor of whether a holiday restores energy before post-vacation fade-out hits.</p>
+        </details>
+      </article>
+    </section>
+
+    <section class="report-panel" aria-live="polite">
+      <div class="report-header">
+        <h2>📋 Peer-Reviewed Holiday Psychometric Dossier</h2>
+        <span class="alpha-tag" id="alphaDisplay">n = 0/6 scales • Cronbach’s α = .94 (festively inflated)</span>
+      </div>
+
+      <div class="archetype-box">
+        <div class="archetype-label">Primary Diagnostic Classification</div>
+        <div class="archetype-title" id="archetypeTitle">Awaiting Baseline Calibration…</div>
+        <p class="archetype-desc" id="archetypeDesc">
+          Tap at least one scale above (or go full overachiever and complete all 6) to compute your workplace-safe holiday psychometric profile.
+        </p>
+      </div>
+
+      <div class="bars-list" id="barsContainer"></div>
+
+      <div class="share-grid">
+        <pre class="teams-preview" id="teamsPreviewText">🎄 **My Holiday Psychometric Profile**
+Select at least one scale above to generate your paste-ready Teams card!</pre>
+        <div class="action-col">
+          <button type="button" class="primary-copy-btn" id="copyDiagnosisBtn">📋 Copy My Diagnosis for Teams</button>
+          <button type="button" class="secondary-btn" id="resetAllBtn">↺ Reset Responses</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built strictly for festive workplace banter • Zero tracking, zero cookies, 100% real psychometric constructs.
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="icebreakerModal">
+    <div class="modal-card">
+      <h3>💬 Ready-to-Paste Teams Thread Starters</h3>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">
+        Kick off the chat by pasting one of these openers alongside the tab or link:
+      </p>
+
+      <div class="icebreaker-option">
+        <div id="ice1">🎄 **Peer-Reviewed Holiday Check-In:** Did you know psychologists officially rated Christmas at **12 Life Change Units** (1 point above a minor crime) and found 76% of adults think December arrives faster every year? Open the **Holiday Psychometrics** tab, try 2–3 real scales, and drop your diagnosis below! 👇</div>
+        <button class="mini-copy-btn" data-copy-target="ice1">Copy Option 1 (Deadpan Science)</button>
+      </div>
+
+      <div class="icebreaker-option">
+        <div id="ice2">🧪 **December Brain Diagnostic:** Where are we sitting between *Full Tinsel Maximalist*, *12-Unit Stress Survivor*, and *Already Mentally Out-of-Office*? Take 45 seconds in the **Festive Psychometric Lab** and paste your readout in the chat! 🎁</div>
+        <button class="mini-copy-btn" data-copy-target="ice2">Copy Option 2 (Quick &amp; Punchy)</button>
+      </div>
+
+      <div style="text-align:right;margin-top:12px;">
+        <button type="button" class="secondary-btn" id="closeModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initTeamsSdk() {
+      if (window.microsoftTeams && window.microsoftTeams.app) {
+        window.microsoftTeams.app.initialize().then(function () {
+          window.microsoftTeams.app.notifySuccess();
+        }).catch(function () {});
+      }
+    })();
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    (function makeSnow() {
+      const container = document.getElementById('snow-container');
+      const glyphs = ['❄', '❅', '❆', '•'];
+      for (let i = 0; i < 28; i++) {
+        const span = document.createElement('span');
+        span.className = 'snowflake';
+        span.textContent = glyphs[i % glyphs.length];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.fontSize = (10 + Math.random() * 14) + 'px';
+        span.style.animationDuration = (8 + Math.random() * 12) + 's';
+        span.style.animationDelay = (Math.random() * -15) + 's';
+        container.appendChild(span);
+      }
+    })();
+
+    const state = {
+      potj: null,
+      psb: null,
+      srrs: null,
+      spaq: null,
+      moc: null,
+      mocLabel: null,
+      req: null,
+      humbug: false
+    };
+
+    const scaleMeta = [
+      { key: 'potj', label: 'Time Warp (POTJ)', max: 5 },
+      { key: 'psb', label: 'Tinsel Spending (PSB)', max: 5 },
+      { key: 'srrs', label: 'Stress Units (SRRS)', max: 60 },
+      { key: 'spaq', label: 'Hibernation Urge (SPAQ)', max: 5 },
+      { key: 'moc', label: 'Festive Spirit (MOC)', max: 5 },
+      { key: 'req', label: 'OOO Detachment (REQ)', max: 5 }
+    ];
+
+    document.querySelectorAll('.likert-buttons').forEach(group => {
+      const scale = group.dataset.scale;
+      group.querySelectorAll('.likert-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.likert-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          state[scale] = Number(btn.dataset.val);
+          markAnswered(scale, `${state[scale]}/5 recorded`);
+          renderReport();
+        });
+      });
+    });
+
+    const srrsSlider = document.getElementById('srrsSlider');
+    const srrsValDisplay = document.getElementById('srrsValDisplay');
+    function updateSrrs(val) {
+      state.srrs = Number(val);
+      srrsSlider.value = val;
+      srrsValDisplay.textContent = `${val} LCU`;
+      markAnswered('srrs', `${val} LCUs logged`);
+      renderReport();
+    }
+    srrsSlider.addEventListener('input', e => updateSrrs(e.target.value));
+    document.querySelectorAll('.bench-chip').forEach(chip => {
+      chip.addEventListener('click', () => updateSrrs(chip.dataset.lcu));
+    });
+
+    document.querySelectorAll('#mocChoices .choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#mocChoices .choice-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.moc = Number(btn.dataset.val);
+        state.mocLabel = btn.dataset.label;
+        markAnswered('moc', state.mocLabel);
+        renderReport();
+      });
+    });
+
+    function markAnswered(key, text) {
+      document.getElementById(`card-${key}`).classList.add('answered');
+      document.getElementById(`status-${key}`).textContent = `✓ ${text}`;
+    }
+
+    function computeArchetype() {
+      const answeredCount = scaleMeta.filter(m => state[m.key] !== null).length;
+      if (answeredCount === 0) return null;
+
+      if (state.moc === 1 || (state.humbug && (state.moc === null || state.moc <= 3))) {
+        return {
+          emoji: '🎩',
+          title: 'Empirically Validated Minimalist Scrooge',
+          desc: 'Immune to glittery retail psy-ops and allergic to forced merriment. Your ideal holiday metric is peace, quiet, and zero secret-Santa obligations.'
+        };
+      }
+      if (state.req >= 4 && (state.spaq === null || state.spaq >= 3)) {
+        return {
+          emoji: '🏝️',
+          title: 'Grandmaster of Out-of-Office Detachment',
+          desc: 'Sonnentag & Fritz would frame your profile in gold: the moment your OOO auto-reply goes live, work ceases to exist in your cerebral cortex.'
+        };
+      }
+      if (state.srrs !== null && state.srrs >= 32) {
+        return {
+          emoji: '⚡',
+          title: `High-Voltage ${state.srrs}-LCU Logistics Commander`,
+          desc: 'Holmes & Rahe gave Christmas 12 units, which you politely tripled. Currently air-traffic-controlling Q4 deadlines, family schedules, and catering.'
+        };
+      }
+      if (state.psb >= 4) {
+        return {
+          emoji: '🛍️',
+          title: 'High-Propensity Tinsel Economist',
+          desc: 'Single-handedly stimulating Q4 GDP through generous gifting and festive treats while leaving January’s bank statement on "Read."'
+        };
+      }
+      if (state.potj >= 4) {
+        return {
+          emoji: '⏩',
+          title: 'Temporal Warp-Speed Observer',
+          desc: 'Part of the 76% cohort experiencing acute calendar compression—still mentally processing March while December music plays at full volume.'
+        };
+      }
+      if (state.spaq >= 4) {
+        return {
+          emoji: '🐻',
+          title: 'Certified Seasonal Hibernation Specialist',
+          desc: 'Elevated Global Seasonality detected: running strictly on cozy snacks, horizontal rest, and strategic calendar avoidance until January.'
+        };
+      }
+      return {
+        emoji: '🎄',
+        title: 'Balanced Festive Pragmatist',
+        desc: 'Remarkable psychometric equilibrium across December cheer, financial restraint, and healthy end-of-year recovery boundaries.'
+      };
+    }
+
+    function renderReport() {
+      const answered = scaleMeta.filter(m => state[m.key] !== null);
+      document.getElementById('alphaDisplay').textContent =
+        `n = ${answered.length}/6 scales • Cronbach’s α = .94 (${state.humbug ? 'peer-reviewed' : 'festively inflated'})`;
+
+      const barsEl = document.getElementById('barsContainer');
+      barsEl.innerHTML = '';
+
+      scaleMeta.forEach(m => {
+        const val = state[m.key];
+        const pct = val === null ? 0 : Math.round((val / m.max) * 100);
+        const displayVal = val === null ? '—' : (m.key === 'srrs' ? `${val}` : `${val}/5`);
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `
+          <span style="font-weight:600;">${m.label}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <span style="text-align:right;font-weight:700;color:var(--text-muted);">${displayVal}</span>
+        `;
+        barsEl.appendChild(row);
+      });
+
+      const arch = computeArchetype();
+      const titleEl = document.getElementById('archetypeTitle');
+      const descEl = document.getElementById('archetypeDesc');
+      const previewEl = document.getElementById('teamsPreviewText');
+
+      if (!arch) {
+        titleEl.textContent = 'Awaiting Baseline Calibration…';
+        descEl.textContent = 'Tap at least one scale above to compute your workplace-safe holiday psychometric profile.';
+        previewEl.textContent = '🎄 **My Holiday Psychometric Profile**\nSelect at least one scale above to generate your paste-ready Teams card!';
+        return;
+      }
+
+      titleEl.textContent = `${arch.emoji} ${arch.title}`;
+      descEl.textContent = arch.desc;
+
+      const bullets = [];
+      if (state.potj !== null) bullets.push(`• ⏩ Year-Speed Warp (POTJ): **${state.potj}/5**`);
+      if (state.psb !== null) bullets.push(`• 💳 Tinsel Spending (PSB): **${state.psb}/5**`);
+      if (state.srrs !== null) bullets.push(`• 📈 December Stress Load: **${state.srrs} LCUs** *(Holmes & Rahe norm = 12)*`);
+      if (state.spaq !== null) bullets.push(`• 🐻 Hibernation Index (SPAQ): **${state.spaq}/5**`);
+      if (state.moc !== null) bullets.push(`• 🎁 Festive Orientation: **${state.mocLabel}**`);
+      if (state.req !== null) bullets.push(`• 🏝️ OOO Brain Detachment (REQ): **${state.req}/5**`);
+
+      previewEl.textContent =
+`${arch.emoji} **Holiday Psychometric Readout: ${arch.title}**
+${bullets.join('\n')}
+_${arch.desc}_`;
+    }
+
+    const modeBtn = document.getElementById('modeToggleBtn');
+    modeBtn.addEventListener('click', () => {
+      state.humbug = !state.humbug;
+      document.body.classList.toggle('humbug', state.humbug);
+      modeBtn.textContent = state.humbug ? '🎄 Switch to Full Tinsel Mode' : '🎩 Switch to Bah Humbug Mode';
+      renderReport();
+    });
+
+    const copyBtn = document.getElementById('copyDiagnosisBtn');
+    copyBtn.addEventListener('click', async () => {
+      if (!computeArchetype()) {
+        updateSrrs(12);
+      }
+      const text = document.getElementById('teamsPreviewText').textContent;
+      const ok = await copyTextSafe(text);
+      const orig = copyBtn.textContent;
+      copyBtn.textContent = ok ? '✅ Copied! Paste into Teams' : '⚠️ Select & Ctrl+C from preview';
+      setTimeout(() => { copyBtn.textContent = orig; }, 2400);
+    });
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      ['potj', 'psb', 'srrs', 'spaq', 'moc', 'req'].forEach(k => {
+        state[k] = null;
+        document.getElementById(`card-${k}`).classList.remove('answered');
+        document.getElementById(`status-${k}`).textContent = 'Unanswered';
+      });
+      state.mocLabel = null;
+      document.querySelectorAll('.likert-btn.selected, .choice-btn.selected').forEach(b => b.classList.remove('selected'));
+      srrsSlider.value = 12;
+      srrsValDisplay.textContent = '12 LCU';
+      renderReport();
+    });
+
+    const modal = document.getElementById('icebreakerModal');
+    document.getElementById('icebreakerBtn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.querySelectorAll('.mini-copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const targetText = document.getElementById(btn.dataset.copyTarget).textContent;
+        const ok = await copyTextSafe(targetText);
+        const orig = btn.textContent;
+        btn.textContent = ok ? '✅ Copied!' : '⚠️ Copy manually';
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      });
+    });
+
+    renderReport();
+  </script>
+</body>
+</html>

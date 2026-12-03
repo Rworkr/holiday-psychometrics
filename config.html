@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Configure Holiday Psychometrics Tab</title>
+  <script src="https://res.cdn.office.net/teams-js/2.22.0/js/MicrosoftTeams.min.js" crossorigin="anonymous"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f291e; color: #fefae0; padding: 24px; }
+    .box { background: #1b4332; border: 1px solid #d4a373; border-radius: 12px; padding: 20px; max-width: 460px; }
+    h2 { margin-top: 0; }
+    p { line-height: 1.5; font-size: 0.92rem; color: #e9f5ee; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>🎄 The Festive Psychometric Lab</h2>
+    <p>Ready to pin to the top of this channel or chat! Click <strong>Save</strong> below to add the interactive Holiday Psychometrics tab.</p>
+  </div>
+  <script>
+    if (window.microsoftTeams && window.microsoftTeams.app) {
+      window.microsoftTeams.app.initialize().then(function () {
+        const appUrl = new URL('index.html', window.location.href).href;
+        window.microsoftTeams.pages.config.registerOnSaveHandler(function (saveEvent) {
+          window.microsoftTeams.pages.config.setConfig({
+            entityId: 'festivePsychometricLabTab',
+            contentUrl: appUrl,
+            websiteUrl: appUrl,
+            suggestedDisplayName: '🎄 Psychometric Lab'
+          });
+          saveEvent.notifySuccess();
+        });
+        window.microsoftTeams.pages.config.setValidityState(true);
+      });
+    }
+  </script>
+</body>
+</html>
